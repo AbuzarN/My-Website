@@ -1,0 +1,30 @@
+body {
+    background-color: lightblue;
+}
+
+h1 {
+    color: darkblue;
+}
+
+#myButton {
+    font-size: 20px;
+    padding: 10px 20px;
+}
+
+#attractorCanvas {
+    width: 800px;
+    height: 600px;
+    border: 3px solid black; 
+}
+
+#hello{
+    font-family: Monaco, Monospace;
+    font-weight: bold;
+    color: black;
+}
+
+#name{
+    font-family: Monaco, Monospace;
+    font-weight: bold;
+    color: black;
+}
