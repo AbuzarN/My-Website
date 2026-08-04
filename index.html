@@ -1,44 +1,100 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>Abuzar's website</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Syed Abuzar Naqvi</title>
+
+        <!--  <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet"> -->
+
         <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/landing.css">
     </head>
 
     <body>
 
-        <div id="navbar">
-
-            <h1 id="name">Syed Abuzar Naqvi</h1>
-            <h1 id="pipeSeparate">|</h1>
-            <a href="aboutMe.html"> About Me </a>
-            <h1 id="pipeSeparate">|</h1>
-            <a href="index.html"> Construction Page </a>
-            <h1 id="pipeSeparate">|</h1>
-            <a href="globe.html"> Globe </a>
-            <h1 id="pipeSeparate">|</h1>
-            <a href="games.html"> Games </a>
-            <h1 id="pipeSeparate">|</h1>
-            <a href="resume.pdf"> resume </a>
-
-        </div> 
-        
-        <h1 id="hello">Hi, my name is</h1>
-        <h1 id="name">Syed Abuzar Naqvi</h1>
-        <h2 id="name">and this is my website</h2>
-
-
-        <canvas id="attractorCanvas"></canvas>
-
-        <div id="navbar">
-            <h3 id="copyright">Copyright © 2026</h3>
+        <div class="retro-scene" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="grid-floor"></div>
+            <div class="scanlines"></div>
         </div>
-        
-        
-        
-        <script src="js/indexScript.js"></script>
-        
 
+        <main class="landing">
+
+            <!--
+                Each letter is built from straight "portions" (A: left leg, right leg,
+                crossbar / Z: top, diagonal, bottom). Every portion is drawn as 3 solid-color
+                lines running parallel to each other, offset by exactly one stroke-width so
+                their edges touch with no gap. The center (orange) line of each portion sits
+                on the original letter outline; the pink/cyan lines are that same line shifted
+                sideways. Where two portions meet (the A's apex, the Z's two corners) the
+                shared endpoint is the actual line-line intersection of each stripe's offset
+                line with the neighboring portion's, not just a parallel copy - that's what
+                makes the corner a clean miter instead of a notch. js/landing.js drives the
+                draw-in animation using the data-part groups below.
+            -->
+            <svg class="logo" id="azLogo" viewBox="0 0 552 340" role="img" aria-label="AZ logo">
+                <g class="logo-strokes">
+                    <!-- A: left leg (base 60,300 -> apex 150,60 - a 240-tall triangle leg, matching the Z's height below) -->
+                    <g class="portion" data-part="a-left">
+                        <path class="draw-line" stroke="#ff2d95" d="M49.7 316.44 L150 48.97" />
+                        <path class="draw-line" stroke="#ff7a18" d="M61.4 316.44 L150 80.3" />
+                        <path class="draw-line" stroke="#00e5ff" d="M71.7 316.44 L150 111.63" />
+                    </g>
+                    <!-- A: right leg -->
+                    <g class="portion" data-part="a-right">
+                        <path class="draw-line" stroke="#ff2d95" d="M150 48.97 L250.3 316.44" />
+                        <path class="draw-line" stroke="#ff7a18" d="M150 80.3 L238.7 316.44" />
+                        <path class="draw-line" stroke="#00e5ff" d="M150 111.63 L228.4 316.44" />
+                    </g>
+                    <!-- A: crossbar (a mid-span T-junction, not a corner, so no miter needed) -->
+                    <g class="portion" data-part="a-crossbar">
+                        <path class="draw-line" stroke="#ff2d95" d="M93.75 199 L206.25 199" />
+                        <path class="draw-line" stroke="#ff7a18" d="M104 210 L199 210" />
+                        <path class="draw-line" stroke="#00e5ff" d="M112 221 L190 221" />
+                    </g>
+                    <!-- Z: top (300,60 -> 480,60, same 180-wide / 240-tall footprint as the A) -->
+                    <g class="portion" data-part="z-top">
+                        <path class="draw-line" stroke="#ff2d95" d="M300 49 L502 49" />
+                        <path class="draw-line" stroke="#ff7a18" d="M300 60 L480 60" />
+                        <path class="draw-line" stroke="#00e5ff" d="M300 71 L458 71" />
+                    </g>
+                    <!-- Z: diagonal -->
+                    <g class="portion" data-part="z-diagonal">
+                        <path class="draw-line" stroke="#ff2d95" d="M502 49 L322 289" />
+                        <path class="draw-line" stroke="#ff7a18" d="M480 60 L300 300" />
+                        <path class="draw-line" stroke="#00e5ff" d="M458 71 L278 311" />
+                    </g>
+                    <!-- Z: bottom -->
+                    <g class="portion" data-part="z-bottom">
+                        <path class="draw-line" stroke="#ff2d95" d="M322 289 L480 289" />
+                        <path class="draw-line" stroke="#ff7a18" d="M300 300 L480 300" />
+                        <path class="draw-line" stroke="#00e5ff" d="M278 311 L480 311" />
+                    </g>
+                </g>
+            </svg>
+
+            <p class="tagline">SOFTWARE ENGINEER</p>
+
+            <nav id="navbar">
+                <h1 id="name">Syed Abuzar Naqvi</h1>
+                <h1 id="pipeSeparate">|</h1>
+                <a href="aboutMe.html"> About Me </a>
+                <h1 id="pipeSeparate">|</h1>
+                <a href="construction.html"> Construction Page </a>
+                <h1 id="pipeSeparate">|</h1>
+                <a href="globe.html"> Globe </a>
+                <h1 id="pipeSeparate">|</h1>
+                <a href="games.html"> Games </a>
+                <h1 id="pipeSeparate">|</h1>
+                <a href="resume.pdf"> resume </a>
+            </nav>
+
+        </main>
+
+        <script src="js/landing.js"></script>
 
     </body>
 </html>

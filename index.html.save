@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Abuzar's website</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+
+        <div id="navbar">
+
+            <h1 id="name">Syed Abuzar Naqvi</h1>
+            <h1 id="pipeSeparate">|</h1>
+            <a href="aboutMe.html"> About Me </a>
+            <h1 id="pipeSeparate">|</h1>
+            <a href="index.html"> Construction Page </a>
+            <h1 id="pipeSeparate">|</h1>
+            <a href="globe.html"> Globe </a>
+            <h1 id="pipeSeparate">|</h1>
+            <a href="games.html"> Games </a>
+            <h1 id="pipeSeparate">|</h1>
+            <a href="resume.pdf"> resume </a>
+
+        </div> 
+        
+        <h1 id="hello">Hi, my name is</h1>
+        <h1 id="name">Syed Abuzar Naqvi</h1>
+        <h2 id="name">and this is my website</h2>
+
+
+        <canvas id="attractorCanvas"></canvas>
+
+        <div id="navbar">
+            <h3 id="copyright">Copyright © 2026</h3>
+        </div>
+        
+        
+        
+        <script src="js/indexScript.js"></script>
+        
+
+
+    </body>
+</html>
